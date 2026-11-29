@@ -15,6 +15,6 @@
     dest: "/opt/homelab-base/compose/openwebui/.env"
 
 - name: Start Open WebUI service
-  community.docker.docker_compose:
+  community.docker.docker_compose_v2:
     project_src: "/opt/homelab-base/compose/openwebui"
     state: present
