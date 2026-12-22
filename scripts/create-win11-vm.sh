@@ -22,12 +22,12 @@ DISK_SIZE_GB=${disk_size_gb:-100}
 ISO_PATH=${iso_path:-/var/lib/libvirt/images/win11.iso}
 
 virt-install \
-    --name $VM_NAME \
-    --vcpus $VCPU \
-    --memory $MEMORY_MB \
-    --disk path=/var/lib/libvirt/images/$VM_NAME.qcow2,size=$DISK_SIZE_GB,bus=virtio,format=qcow2 \
+    --name "$VM_NAME" \
+    --vcpus "$VCPU" \
+    --memory "$MEMORY_MB" \
+    --disk "path=/var/lib/libvirt/images/${VM_NAME}.qcow2,size=${DISK_SIZE_GB},bus=virtio,format=qcow2" \
     --os-variant win11 \
-    --cdrom $ISO_PATH \
+    --cdrom "$ISO_PATH" \
     --network network=default,model=virtio \
     --graphics spice \
     --boot uefi
